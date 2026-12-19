@@ -7,10 +7,26 @@
     <style>:root { color-scheme: light; background: #F8F3E7; color: #202D39; }</style>
     <link rel="icon" href="data:," />
     <title>Personal Finance | Interactive demo</title>
-    <script type="module" crossorigin src="./assets/index-Dd2WDggw.js"></script>
+    <script type="module" crossorigin src="./assets/index-Dy5xeMe4.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-D5qb13In.css">
   </head>
   <body>
-    <div id="root"><p role="status">Preparing the sample portfolio…</p></div>
+    <div id="root">
+      <p role="status">Preparing the sample portfolio…</p>
+      <div id="slow-start" hidden>
+        <p role="alert">The demo is taking longer than expected. You can wait or retry.</p>
+        <button type="button">Try again</button>
+      </div>
+    </div>
+    <script>
+      // Also works when the module itself fails to download.
+      setTimeout(() => {
+        const notice = document.getElementById('slow-start');
+        if (notice) {
+          notice.hidden = false;
+          notice.querySelector('button').onclick = () => location.reload();
+        }
+      }, 12000);
+    </script>
   </body>
 </html>
